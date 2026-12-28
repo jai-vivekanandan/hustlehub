@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#f2c879;--ink:#f4f1ff;--muted:#b4adcf;--line:#ffffff1f;--card:#ffffff0d;color-scheme:dark}
+  *{box-sizing:border-box}
+  html{background:radial-gradient(900px 600px at 10% -5%,#4a2b8a 0,transparent 60%),radial-gradient(800px 600px at 110% 30%,#14506b 0,transparent 60%),#100d1f;background-repeat:no-repeat;min-height:100%}
+  body{font-family:Inter,system-ui,sans-serif;margin:0 auto;color:var(--ink);max-width:680px;padding:44px 16px 70px;line-height:1.45}
+  h1,h2{font-family:"Playfair Display",Georgia,serif}
+  h1{font-size:48px;text-align:center;margin:0;background:linear-gradient(90deg,#f7dca4,#f2a9c4,#b9a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #today{text-align:center;margin:4px 0 26px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:600}
+  h2{font-size:22px;margin:36px 0 8px;color:var(--gold)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;backdrop-filter:blur(12px);box-shadow:0 10px 30px #0005}
+  .hero{background:linear-gradient(135deg,#6d4ae0cc,#b8508fcc);border-color:#ffffff40;padding:24px}
+  .hero #pct{font-family:"Playfair Display",Georgia,serif;font-size:44px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .name{flex:1;font-weight:700;min-width:170px;overflow-wrap:anywhere}
+  button{border:1px solid var(--line);border-radius:99px;padding:8px 15px;background:#ffffff14;color:var(--ink);cursor:pointer;font:600 13px Inter,system-ui,sans-serif;transition:transform .15s,background .15s}
+  button:hover{background:#ffffff2b;transform:translateY(-1px)}
+  .primary,.primary:hover{background:linear-gradient(90deg,#f7dca4,#f2b36f);color:#2a1a0c;border-color:transparent}
+  input{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#00000040;color:var(--ink);font:inherit}
+  input:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  #newName{flex:1;min-width:160px}
+  #newTarget{width:80px}
+  progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;margin-top:14px;border:0;border-radius:99px;overflow:hidden;background:#00000055}
+  progress::-webkit-progress-bar{background:#00000055}
+  progress::-webkit-progress-value{background:linear-gradient(90deg,#8f7bff,#5fd7d0);border-radius:99px}
+  progress::-moz-progress-bar{background:#8f7bff}
+  .hero progress::-webkit-progress-value{background:linear-gradient(90deg,#f7dca4,#fff)}
+  .hero progress::-moz-progress-bar{background:#f7dca4}
+  summary{cursor:pointer;font-weight:600}
+  #history,.empty{color:var(--muted)}
+  #history .card{color:var(--ink)}
+  .empty{text-align:center;padding:24px}
+  #timer{text-align:center}
+  #time{font-family:"Playfair Display",Georgia,serif;font-size:72px;font-variant-numeric:lining-nums tabular-nums;margin:2px 0 10px}
+  #mode{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:3px;font-size:12px}
+  #timer .row{justify-content:center;margin-top:12px}
+  #timer.break{background:#5fd7a020}
+  #timer.break #mode{color:#7ee8b5}
+  #timer input{width:80px}
+  @media (prefers-reduced-motion:reduce){button{transition:none}}
+
+  /* tech theme */
+  :root{--gold:#00e5ff;--ink:#d7f9ff;--muted:#6fa3b5;--line:#00e5ff38;--card:#08151fe0}
+  html{background:linear-gradient(#00e5ff0d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#00e5ff0d 1px,transparent 1px) 0 0/32px 32px,#03080d}
+  body,button,input{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+  h1,h2,#time,.hero #pct{font-family:Orbitron,"JetBrains Mono",ui-monospace,monospace}
+  h1{background:none;color:var(--gold);text-shadow:0 0 18px #00e5ffaa;letter-spacing:3px;font-size:clamp(32px,9vw,46px)}
+  h2{text-transform:uppercase;letter-spacing:2px;font-size:17px}
+  h2::before{content:"> ";color:#39ff9c}
+  #today{color:#39ff9c}
+  .card,.hero{border-radius:4px;border:1px solid var(--line);box-shadow:0 0 18px #00e5ff14,inset 3px 0 0 var(--gold)}
+  .hero{background:var(--card);box-shadow:0 0 28px #00e5ff33,inset 3px 0 0 #39ff9c}
+  .hero #pct,#time{color:#39ff9c;text-shadow:0 0 16px #39ff9c88}
+  button,input{border-radius:3px}
+  button{background:transparent;border-color:#00e5ff66;text-transform:uppercase}
+  button:hover{background:#00e5ff22;box-shadow:0 0 12px #00e5ff66}
+  .primary,.primary:hover{background:var(--gold);color:#021016;border-color:var(--gold)}
+  progress,progress::-webkit-progress-bar{border-radius:0;background:#00e5ff17}
+  progress::-webkit-progress-value,.hero progress::-webkit-progress-value{border-radius:0;background:repeating-linear-gradient(90deg,#39ff9c 0 10px,transparent 10px 13px)}
+  progress::-moz-progress-bar,.hero progress::-moz-progress-bar{background:#39ff9c}
+  #timer.break{background:#062018e0}
+</style>
+</head>
+<body>
+<h1>HustleHub</h1>
+<p id="today"></p>
+<div class="card hero">
+  <div class="row"><span class="name">Today's goal completion</span><strong id="pct">0%</strong><button id="saveWeek" class="primary">Save day</button><button id="reset">Reset day</button></div>
+  <progress id="total" max="100" value="0"></progress>
+</div>
+<form class="card row" id="form">
+  <input id="newName" placeholder="New goal" aria-label="Goal name" required>
+  <input id="newTarget" type="number" min="1" value="1" aria-label="Daily target" required>
+  <button class="primary">Add goal</button>
+</form>
+<div id="list"></div>
+<h2>Study timer</h2>
+<div class="card" id="timer">
+  <div id="mode" aria-live="polite">Study</div>
+  <div id="time">25:00</div>
+  <div class="row">
+    <button id="start" class="primary">Start</button>
+    <button id="restart">Restart</button>
+    <button id="skip">Skip</button>
+  </div>
+  <div class="row">
+    <label>Study min <input id="studyMin" type="number" min="1" max="600" value="25"></label>
+    <label>Break min <input id="breakMin" type="number" min="1" max="600" value="5"></label>
+  </div>
+</div>
+<h2>Saved days</h2>
+<div id="history"></div>
+<script>
+const KEY = "weeklyGoals";
+let goals = [];
+try { goals = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+const $ = id => document.getElementById(id);
+
+const HKEY = "weeklyHistory";
+let weeks = [];
+try { weeks = JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) {}
+
+const percent = list => list.length
+  ? Math.floor(list.reduce((s, g) => s + g.done / g.target, 0) / list.length * 100)
+  : 0;
+
+function saveHistory(){
+  try { localStorage.setItem(HKEY, JSON.stringify(weeks)); return true; }
+  catch (e) { alert("This browser could not save the day."); return false; }
+}
+
+function renderHistory(){
+  if (!weeks.length) { $("history").textContent = "No saved days yet."; return; }
+  $("history").replaceChildren(...weeks.map((w, i) => {
+    const d = document.createElement("details");
+    d.className = "card";
+    const s = document.createElement("summary");
+    s.textContent = `${w.day || (w.week ? "Week of " + w.week : "Saved " + w.date)}: ${percent(w.goals)}% complete`;
+    const ul = document.createElement("ul");
+    ul.append(...w.goals.map(g => {
+      const li = document.createElement("li");
+      li.textContent = `${g.name}: ${g.done} of ${g.target}`;
+      return li;
+    }));
+    const del = document.createElement("button");
+    del.textContent = "Delete day";
+    del.onclick = () => {
+      if (!confirm("Delete this saved day?")) return;
+      weeks.splice(i, 1); saveHistory(); renderHistory();
+    };
+    d.append(s, ul, del);
+    return d;
+  }));
+}
+
+const WKEY = "currentDay";
+const today = () => new Date().toLocaleDateString();
+function showDate(){
+  $("today").textContent = new Date().toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric", year:"numeric"});
+}
+let weekStart = today();
+try { weekStart = localStorage.getItem(WKEY) || weekStart; localStorage.setItem(WKEY, weekStart); } catch (e) {}
+
+// When a new day has begun, file the old one and start fresh
+function rollover(){
+  showDate();
+  const now = today();
+  if (now === weekStart) return;
+  if (goals.some(g => g.done > 0)) {
+    weeks.unshift({day: weekStart, goals: goals.map(g => ({...g}))});
+    if (!saveHistory()) { weeks.shift(); return; }
+    goals.forEach(g => g.done = 0);
+    save();
+  }
+  weekStart = now;
+  try { localStorage.setItem(WKEY, weekStart); } catch (e) {}
+  render(); renderHistory();
+}
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(goals)); } catch (e) {} }
+
+function button(label, action){
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => { rollover(); action(); save(); render(); };
+  return b;
+}
+
+function render(){
+  $("list").replaceChildren(...goals.map((g, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const row = document.createElement("div");
+    row.className = "row";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = g.name;
+    const count = document.createElement("span");
+    count.textContent = `${g.done} of ${g.target} completed`;
+    row.append(name, count,
+      button("−", () => g.done = Math.max(0, g.done - 1)),
+      button("+", () => g.done = Math.min(g.target, g.done + 1)),
+      button("Edit", () => {
+        const n = prompt("Goal name", g.name);
+        if (n && n.trim()) g.name = n.trim();
+        const t = parseInt(prompt("Daily target", g.target), 10);
+        if (t > 0) { g.target = t; g.done = Math.min(g.done, t); }
+      }),
+      button("Delete", () => { if (confirm(`Delete "${g.name}"?`)) goals.splice(i, 1); })
+    );
+    const bar = document.createElement("progress");
+    bar.max = g.target;
+    bar.value = g.done;
+    card.append(row, bar);
+    return card;
+  }));
+  if (!goals.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No goals yet. Add your first one above.";
+    $("list").append(empty);
+  }
+  const pct = percent(goals);
+  $("pct").textContent = pct + "%";
+  $("total").value = pct;
+}
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const name = $("newName").value.trim();
+  const target = parseInt($("newTarget").value, 10);
+  if (!name || !(target > 0)) return;
+  goals.push({name, target, done:0});
+  save(); render();
+  e.target.reset();
+};
+
+$("reset").onclick = () => {
+  if (!confirm("Reset all progress to 0? Your goals stay.")) return;
+  goals.forEach(g => g.done = 0);
+  save(); render();
+};
+
+$("saveWeek").onclick = () => {
+  if (!confirm("Save today and start fresh?")) return;
+  weeks.unshift({day: weekStart, goals: goals.map(g => ({...g}))});
+  if (!saveHistory()) { weeks.shift(); return; }
+  goals.forEach(g => g.done = 0);
+  save(); render(); renderHistory();
+};
+
+render();
+renderHistory();
+rollover();
+setInterval(rollover, 30000);
+document.addEventListener("visibilitychange", rollover);
+
+// Study and break timer
+const TKEY = "timerSettings";
+let mode = "study", left = 0, endAt = null, ticker = null, audio = null;
+try {
+  const t = JSON.parse(localStorage.getItem(TKEY));
+  if (t) { $("studyMin").value = t.study; $("breakMin").value = t.rest; }
+} catch (e) {}
+
+const length = () => Math.max(1, parseInt($(mode === "study" ? "studyMin" : "breakMin").value, 10) || 1) * 60000;
+
+function showTime(){
+  const sec = Math.ceil(left / 1000);
+  const text = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+  const label = mode === "study" ? "Study" : "Break";
+  $("time").textContent = text;
+  $("mode").textContent = label;
+  $("timer").classList.toggle("break", mode === "break");
+  $("start").textContent = endAt ? "Pause" : "Start";
+  document.title = endAt ? `${text} ${label}` : "HustleHub";
+}
+
+function stop(){ clearInterval(ticker); endAt = null; }
+
+function setMode(m){ stop(); mode = m; left = length(); showTime(); }
+
+function beep(){
+  if (!audio) return;
+  [0, .4, .8].forEach(delay => {
+    const o = audio.createOscillator();
+    o.connect(audio.destination);
+    o.frequency.value = 880;
+    o.start(audio.currentTime + delay);
+    o.stop(audio.currentTime + delay + .25);
+  });
+}
+
+function tick(){
+  left = Math.max(0, endAt - Date.now());
+  if (left === 0) { beep(); setMode(mode === "study" ? "break" : "study"); }
+  else showTime();
+}
+
+$("start").onclick = () => {
+  if (endAt) { left = Math.max(0, endAt - Date.now()); stop(); }
+  else {
+    try { audio = audio || new AudioContext(); audio.resume(); } catch (e) {}
+    endAt = Date.now() + left;
+    ticker = setInterval(tick, 250);
+  }
+  showTime();
+};
+$("restart").onclick = () => setMode(mode);
+$("skip").onclick = () => setMode(mode === "study" ? "break" : "study");
+for (const id of ["studyMin", "breakMin"]) $(id).onchange = () => {
+  try { localStorage.setItem(TKEY, JSON.stringify({study: $("studyMin").value, rest: $("breakMin").value})); } catch (e) {}
+  if ((id === "studyMin") === (mode === "study")) setMode(mode);
+};
+setMode("study");
+</script>
+</body>
+</html>
